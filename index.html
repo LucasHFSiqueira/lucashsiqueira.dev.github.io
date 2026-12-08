@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="l-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Siqueira · Salesforce Developer</title>
+<meta name="description" content="Lucas Siqueira — Salesforce Developer. Apex, Lightning Web Components, Flows, Sales Cloud e Service Cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professional and warm — a Salesforce developer's own Lightning org, presented to recruiters.
+   IDEA: the page behaves like a Lightning Experience record page for "Lucas Siqueira".
+   PICTURE: a record-page card (highlights panel + Path) floating in a blue sky over drawn clouds.
+   COLOUR and TYPE: Salesforce blue #0176d3 dominant, navy #032d60 support, orange #fe9339 accent; Lato throughout.
+   LAYOUT: sky hero, then SLDS-style cards on a pale grey canvas, navy contact band with clouds. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f3,#0b1a2e);--ink:light-dark(#181818,#eef4ff);--soft:light-dark(#5c5c5c,#a9bcd6);--card:light-dark(#fff,#12253f);--line:light-dark(#e5e5e5,#24405f);--brand:#0176d3;--brandT:light-dark(#0176d3,#5fb4ff);--navy:#032d60;--sky:light-dark(#cfe9fe,#0d2a4d);--acc:#fe9339}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px;color:var(--ink)}
+.sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.l-en [lang=pt],.l-pt [lang=en]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 3px rgb(0 0 0/.08)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.2)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px}
+.links a:hover{background:rgb(255 255 255/.12)}
+.lang{display:flex;background:rgb(255 255 255/.12);border-radius:999px;padding:3px}
+.lang button{font:700 14px Lato;border:0;background:none;color:#fff;padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+@media(max-width:760px){.links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true"><path d="M9 25a8 8 0 0 1-1-15.9A10 10 0 0 1 26 6a7 7 0 0 1 4.5 2.2A8.5 8.5 0 1 1 30 25z" fill="#00a1e0"/><text x="19" y="19" text-anchor="middle" font-family="Lato" font-weight="900" font-size="10" fill="#fff">LS</text></svg>Lucas Siqueira</a>
+  <div class="links">
+    <a href="#about"><span lang="en">About</span><span lang="pt">Sobre</span></a>
+    <a href="#experience"><span lang="en">Experience</span><span lang="pt">Experiência</span></a>
+    <a href="#skills"><span lang="en">Skills</span><span lang="pt">Habilidades</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="pt">Projetos</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="pt">Contato</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-pt" aria-pressed="false">PT</button></div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,light-dark(#0176d3,#032d60) 0%,light-dark(#4fb0ff,#0b3f7a) 55%,var(--sky) 100%);color:#fff;padding-bottom:clamp(120px,14vw,180px);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.16);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero h1{font-size:clamp(44px,7vw,80px)}
+.lead{font-size:19px;max-width:32em;margin:20px 0 28px;color:#eaf5fe}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.p{background:#fff;color:var(--brand)}
+.btn:hover{transform:translateY(-1px)}
+.clouds{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:clamp(110px,14vw,190px);z-index:1}
+.drift{animation:drift 40s linear infinite alternate}@keyframes drift{to{transform:translateX(-60px)}}
+/* record page card */
+.rec{color:var(--ink);overflow:hidden}
+.rec-h{display:flex;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.av{flex:none;width:52px;height:52px;border-radius:10px;background:#a094ed;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.obj{font-size:13px;color:var(--soft)}.rec-h b{font-size:22px;display:block;line-height:1.1}
+.fol{margin-left:auto;font:700 14px Lato;border:1px solid var(--line);background:var(--card);color:var(--brandT);border-radius:8px;padding:0 14px;min-height:36px;white-space:nowrap}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 20px;background:light-dark(#fafaf9,#0f2138)}
+.hl small{display:block;font-size:13px;color:var(--soft)}.hl span{font-weight:700;font-size:15px}
+.path{display:flex;padding:16px 20px 20px;gap:4px}
+.st{flex:1;position:relative;text-align:center;font-weight:700;font-size:13px;padding:10px 8px 10px 16px;background:light-dark(#ecebea,#1c3352);color:var(--ink);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:999px 0 0 999px}
+.st:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%);border-radius:0 999px 999px 0}
+.st.done{background:#2e844a;color:#fff}.st.cur{background:var(--navy);color:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.hl{grid-template-columns:1fr}.fol{display:none}.st{font-size:12px;padding-inline:14px 4px}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kick"><i></i><span lang="en">Salesforce Developer at Inter</span><span lang="pt">Desenvolvedor Salesforce no Inter</span></span>
+      <h1>Lucas Siqueira</h1>
+      <p class="lead"><span lang="en">4+ years building scalable solutions on Sales Cloud and Service Cloud with Apex, Lightning Web Components and Flows — from insurtech to one of Latin America's largest digital banks.</span><span lang="pt">Mais de 4 anos construindo soluções escaláveis em Sales Cloud e Service Cloud com Apex, Lightning Web Components e Flows — da insurtech a um dos maiores bancos digitais da América Latina.</span></p>
+      <div class="cta">
+        <a class="btn p" href="#contact"><span lang="en">Get in touch</span><span lang="pt">Fale comigo</span></a>
+        <a class="btn" href="#projects"><span lang="en">See my work</span><span lang="pt">Ver projetos</span></a>
+      </div>
+    </div>
+    <div class="card rec" aria-label="Profile card">
+      <div class="rec-h"><div class="av">LS</div><div><span class="obj"><span lang="en">Developer</span><span lang="pt">Desenvolvedor</span></span><b>Lucas Siqueira</b></div></div>
+      <div class="hl">
+        <div><small><span lang="en">Company</span><span lang="pt">Empresa</span></small><span>Inter</span></div>
+        <div><small><span lang="en">Location</span><span lang="pt">Local</span></small><span>Belo Horizonte - <span lang="en">Brazil</span><span lang="pt">Brasil</span></span></div>
+        <div><small><span lang="en">Experience</span><span lang="pt">Experiência</span></small><span>4+ <span lang="en">years</span><span lang="pt">anos</span></span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="clouds" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="cl" d="M0 60a40 40 0 0 1 52-38A62 62 0 0 1 168 10a48 48 0 0 1 82 30A34 34 0 0 1 300 72H0z"/></defs>
+    <g class="drift" fill="#fff" opacity=".45"><use href="#cl" x="80" y="40"/><use href="#cl" x="620" y="20"/><use href="#cl" x="1120" y="50"/></g>
+    <path d="M0 120C120 60 220 70 300 110 360 60 470 50 540 100 620 40 760 50 820 105 900 60 1020 70 1080 112 1160 55 1300 60 1440 110V190H0z" fill="var(--sky)" opacity=".7"/>
+    <path d="M0 150C140 100 240 120 320 150 400 110 520 110 600 148 700 100 820 110 900 150 990 112 1120 112 1200 150 1300 115 1380 120 1440 140V190H0z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px)}
+.about p{font-size:17px;max-width:62ch;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;max-width:480px}
+.stat{padding:16px}.stat b{display:block;font-size:clamp(26px,3vw,34px);color:var(--brandT);line-height:1.1}.stat span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div><h2><span lang="en">About me</span><span lang="pt">Sobre mim</span></h2></div>
+  <div>
+    <p lang="en">I'm a Salesforce Developer. At Inter — one of the largest digital banks in Latin America — I build solutions for the Top-Customers segment, supporting the teams that serve the bank's highest-value clients.</p>
+    <p lang="pt">Sou Desenvolvedor Salesforce. No Inter — um dos maiores bancos digitais da América Latina — desenvolvo soluções para o segmento Top-Customers, apoiando as equipes que atendem os clientes de maior valor do banco.</p>
+    <p lang="en">I work end to end on the platform: Apex, Lightning Web Components, Flows and automation, plus RESTful integrations built with Apex and Python and AWS serverless services behind them. I care about code that is maintainable, tested and ready to scale.</p>
+    <p lang="pt">Atuo de ponta a ponta na plataforma: Apex, Lightning Web Components, Flows e automações, além de integrações RESTful com Apex e Python apoiadas por serviços serverless da AWS. Busco sempre código sustentável, testado e pronto para escalar.</p>
+    <div class="stats">
+      <div class="card stat"><b>4+</b><span><span lang="en">years on Salesforce</span><span lang="pt">anos com Salesforce</span></span></div>
+      <div class="card stat"><b>B2</b><span><span lang="en">professional English</span><span lang="pt">inglês profissional</span></span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:16px;max-width:960px}
+.tl li{padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
+.ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900}
+.when{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.tl h3{font-size:21px;margin:2px 0}.org{font-weight:700;color:var(--brandT);margin:0 0 10px}
+.tl ul{margin:0;padding-left:18px}.tl ul li{display:list-item;padding:0;margin-bottom:6px;border:0;box-shadow:none}
+.tl ul b{font-weight:700}
+@media(max-width:520px){.tl li{grid-template-columns:1fr}}
+</style>
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+  <h2><span lang="en">Experience</span><span lang="pt">Experiência</span></h2>
+  <p class="sub"><span lang="en">From intern to developer, from insurtech to banking.</span><span lang="pt">De estagiário a desenvolvedor, da insurtech ao banco.</span></p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.skills{background:var(--navy);color:#fff}.skills h2{color:#fff}.skills .sub{color:#b9d4f2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.sk{background:#0b3a72;border:1px solid #1b5297;border-radius:14px;padding:22px}
+.sk h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px}
+.sk h3 i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:#164b8a;color:#eaf5fe}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2><span lang="en">Skills</span><span lang="pt">Habilidades</span></h2>
+  <p class="sub"><span lang="en">The tools I use every day.</span><span lang="pt">As ferramentas que uso no dia a dia.</span></p>
+  <div class="grid" id="skgrid"></div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.proj{display:flex;flex-direction:column;overflow:hidden}
+.proj .ph{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.proj .ph h3{font-size:18px}
+.proj .pb{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.proj p{margin:0;color:var(--soft)}
+.proj .where{font-size:13px;font-weight:700;color:var(--brandT)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:light-dark(#f3f3f3,#0f2138)}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2><span lang="en">Projects</span><span lang="pt">Projetos</span></h2>
+  <p class="sub"><span lang="en">Highlights of what I've built at Inter and Loovi.</span><span lang="pt">Destaques do que construí no Inter e na Loovi.</span></p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.edu .card{padding:22px;display:flex;gap:16px;align-items:flex-start}
+.edu h3{font-size:18px;margin-bottom:4px}.edu p{margin:0;color:var(--soft);font-size:15px}
+.badge{flex:none;width:56px;height:56px}
+</style>
+<section class="band" id="certs" style="padding-top:0"><div class="wrap">
+  <h2><span lang="en">Certification & education</span><span lang="pt">Certificação e formação</span></h2>
+  <p class="sub"></p>
+  <div class="edu">
+    <div class="card"><svg class="badge" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3l6 4 7-1 3 7 6 4-2 7 2 7-6 4-3 7-7-1-6 4-6-4-7 1-3-7-6-4 2-7-2-7 6-4 3-7 7 1z" fill="#0176d3"/><path d="M19 29l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3>Salesforce Certified AI Associate</h3><p>Salesforce · 2025</p></div></div>
+    <div class="card"><svg class="badge" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="12" fill="#032d60"/><path d="M12 24l16-8 16 8-16 8z" fill="#fff"/><path d="M18 28v9c6 4 14 4 20 0v-9" fill="none" stroke="#fe9339" stroke-width="3"/></svg>
+      <div><h3><span lang="en">Postgraduate, Software Engineering</span><span lang="pt">Pós-graduação, Engenharia de Software</span></h3><p>PUC Minas · 2024–2025</p></div></div>
+    <div class="card"><svg class="badge" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="4" width="48" height="48" rx="12" fill="#00a1e0"/><path d="M14 18h12a4 4 0 0 1 2 1 4 4 0 0 1 2-1h12v22H30a4 4 0 0 0-2 1 4 4 0 0 0-2-1H14z" fill="#fff"/></svg>
+      <div><h3><span lang="en">BSc, Information Systems</span><span lang="pt">Bacharelado, Sistemas de Informação</span></h3><p>Cotemig · 2020–2024</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.contact h2{color:#fff;font-size:clamp(34px,5vw,54px)}
+.contact p{font-size:18px;max-width:40em;color:#cfe3fa}
+.cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cl a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none}
+.cl a:hover{background:var(--brand);color:#fff}
+.copy{font:700 14px Lato;border:1px solid #5b8fcc;background:none;color:#fff;border-radius:999px;min-height:48px;padding:0 18px;cursor:pointer}
+.ccloud{position:absolute;right:-60px;top:-30px;width:min(420px,60vw);opacity:.12}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band contact" id="contact">
+  <svg class="ccloud" viewBox="0 0 300 200" aria-hidden="true"><path d="M70 190a60 60 0 0 1-8-119A76 76 0 0 1 200 45a54 54 0 0 1 35 17 65 65 0 1 1-4 128z" fill="#fff"/></svg>
+  <div class="wrap" style="position:relative">
+    <h2><span lang="en">Let's talk</span><span lang="pt">Vamos conversar</span></h2>
+    <p><span lang="en">Have a Salesforce challenge or want to know more about my work? Send me a message.</span><span lang="pt">Tem um desafio em Salesforce ou quer saber mais sobre meu trabalho? Me mande uma mensagem.</span></p>
+    <div class="cl">
+      <a href="mailto:lhfsiqueira08@gmail.com">Email</a>
+      <button class="copy" type="button" id="cp"><span lang="en">Copy email</span><span lang="pt">Copiar e-mail</span></button>
+      <a href="https://www.linkedin.com/in/lucash-siqueira/">LinkedIn</a>
+      <a href="https://www.salesforce.com/trailblazer/lucashfsiqueira">Trailblazer</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Lucas Siqueira</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(en,pt)=>`<span lang="en">${esc(en)}</span><span lang="pt">${esc(pt)}</span>`;
+const TL=[
+ {c:"#ff5d2d",i:"In",w:["Apr 2026 — Present","Abr 2026 — Atual"],r:["Salesforce Developer","Desenvolvedor Salesforce"],o:["Inter · Digital bank, Top-Customers segment","Inter · Banco digital, segmento Top-Customers"],b:[
+  [["Apex development","Build and evolve Apex classes and triggers for business logic, ready to scale."],["Desenvolvimento Apex","Construo e evoluo classes e triggers Apex para regras de negócio, prontas para escalar."]],
+  [["Process automation","Automations that streamline operational routines and reduce manual effort."],["Automação de processos","Automações que otimizam rotinas operacionais e reduzem o esforço manual."]],
+  [["User experience","Better Salesforce interfaces for relationship teams, raising adoption."],["Experiência do usuário","Interfaces Salesforce melhores para as equipes de relacionamento, aumentando a adoção."]],
+  [["Business partnership","Turning stakeholder requirements into technical solutions."],["Parceria com o negócio","Traduzo requisitos das áreas de negócio em soluções técnicas."]]]},
+ {c:"#0176d3",i:"Lo",w:["Sep 2023 — Apr 2026","Set 2023 — Abr 2026"],r:["Salesforce Developer","Desenvolvedor Salesforce"],o:["Loovi · Insurtech","Loovi · Insurtech"],b:[
+  [["LWC","Responsive, user-friendly Lightning Web Components across the platform."],["LWC","Lightning Web Components responsivos e fáceis de usar em toda a plataforma."]],
+  [["Apex & testing","Classes, triggers and test classes for safe production deploys."],["Apex e testes","Classes, triggers e classes de teste para deploys seguros em produção."]],
+  [["Automation","Flows, Screen Flows, Triggered Flows and Macros enforcing business rules."],["Automação","Flows, Screen Flows, Triggered Flows e Macros garantindo regras de negócio."]],
+  [["Integrations & AWS","REST APIs with Apex and Python; Lambda, API Gateway, DynamoDB, CloudWatch."],["Integrações e AWS","APIs REST com Apex e Python; Lambda, API Gateway, DynamoDB, CloudWatch."]]]},
+ {c:"#2e844a",i:"Lo",w:["Apr 2022 — Sep 2023","Abr 2022 — Set 2023"],r:["Salesforce Developer Intern","Estagiário de Desenvolvimento Salesforce"],o:["Loovi · Insurtech","Loovi · Insurtech"],b:[
+  [["Apex","Backend logic and business processes."],["Apex","Lógica de backend e processos de negócio."]],
+  [["Python APIs","REST APIs for integrations and internal tools."],["APIs em Python","APIs REST para integrações e ferramentas internas."]],
+  [["AWS","Cloud tasks and integration scenarios."],["AWS","Tarefas em nuvem e cenários de integração."]]]}
+];
+document.getElementById("tl").innerHTML=TL.map(j=>`<li class="card"><div class="ico" style="background:${j.c}">${j.i}</div><div><span class="when">${bi(...j.w)}</span><h3>${bi(...j.r)}</h3><p class="org">${bi(...j.o)}</p><ul>${j.b.map(([e,p])=>`<li><span lang="en"><b>${esc(e[0])}:</b> ${esc(e[1])}</span><span lang="pt"><b>${esc(p[0])}:</b> ${esc(p[1])}</span></li>`).join("")}</ul></div></li>`).join("");
+const SK=[
+ {c:"#0176d3",i:"{ }",t:["Salesforce development","Desenvolvimento Salesforce"],x:["Apex","Triggers","Lightning Web Components","SOQL","Test classes"]},
+ {c:"#fe9339",i:"⚡",t:["Automation","Automação"],x:["Flows","Screen Flows","Triggered Flows","Process Builder","Macros"]},
+ {c:"#00a1e0",i:"☁",t:["Clouds","Clouds"],x:["Sales Cloud","Service Cloud"]},
+ {c:"#a094ed",i:"⇄",t:["Integrations & AWS","Integrações e AWS"],x:["REST APIs","Python","Lambda","API Gateway","DynamoDB","CloudWatch"]},
+ {c:"#2e844a",i:"✓",t:["Tools & data","Ferramentas e dados"],x:["Git","Jira","Trello","SQL","NoSQL"]}
+];
+document.getElementById("skgrid").innerHTML=SK.map(g=>`<div class="sk"><h3><i style="background:${g.c}">${g.i}</i>${bi(...g.t)}</h3><div class="chips">${g.x.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
+const PR=[
+ {c:"#ff5d2d",i:"★",w:"Inter",t:["Top-Customers operations","Operações Top-Customers"],d:["Apex classes, triggers and automations behind the operations that serve the bank's highest-value clients, built with business stakeholders.","Classes, triggers e automações Apex por trás das operações que atendem os clientes de maior valor do banco, construídas junto às áreas de negócio."],g:["Apex","Flows","Sales Cloud"]},
+ {c:"#0176d3",i:"▣",w:"Inter",t:["Relationship team UX","UX das equipes de relacionamento"],d:["Improved the Salesforce screens relationship teams use every day, raising adoption and cutting time spent on repetitive tasks.","Melhorias nas telas Salesforce usadas diariamente pelas equipes de relacionamento, aumentando a adoção e reduzindo tarefas repetitivas."],g:["LWC","Service Cloud","UX"]},
+ {c:"#fe9339",i:"⚡",w:"Loovi",t:["Service process automation","Automação de processos de atendimento"],d:["Flows, Screen Flows, Triggered Flows and Macros that removed manual steps and enforced business rules across the operation.","Flows, Screen Flows, Triggered Flows e Macros que eliminaram etapas manuais e garantiram regras de negócio na operação."],g:["Flows","Macros","Service Cloud"]},
+ {c:"#a094ed",i:"⇄",w:"Loovi",t:["Salesforce + AWS integrations","Integrações Salesforce + AWS"],d:["RESTful APIs in Apex and Python connecting Salesforce to external systems, backed by serverless background processing and monitoring.","APIs RESTful em Apex e Python conectando o Salesforce a sistemas externos, com processamento em segundo plano e monitoramento serverless."],g:["Apex","Python","Lambda","API Gateway","DynamoDB","CloudWatch"]},
+ {c:"#2e844a",i:"✓",w:"Loovi",t:["Tested, safe deployments","Deploys testados e seguros"],d:["Test classes for code coverage and business-logic validation, supporting safe deployments to production.","Classes de teste para cobertura de código e validação de regras, apoiando deploys seguros em produção."],g:["Apex","Test classes","Git"]},
+ {c:"#00a1e0",i:"▤",w:"Loovi",t:["Lightning Web Components","Lightning Web Components"],d:["Responsive, user-friendly LWC interfaces built and maintained across the platform.","Interfaces LWC responsivas e fáceis de usar, construídas e mantidas em toda a plataforma."],g:["LWC","JavaScript","Apex"]}
+];
+document.getElementById("pgrid").innerHTML=PR.map(p=>`<article class="card proj"><div class="ph"><div class="ico" style="background:${p.c}">${p.i}</div><div><span class="where">${esc(p.w)}</span><h3>${bi(...p.t)}</h3></div></div><div class="pb"><p>${bi(...p.d)}</p><div class="tags">${p.g.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></article>`).join("");
+const root=document.documentElement,be=document.getElementById("b-en"),bp=document.getElementById("b-pt");
+const setLang=l=>{root.classList.toggle("l-en",l==="en");root.classList.toggle("l-pt",l==="pt");root.lang=l==="pt"?"pt-BR":"en";be.setAttribute("aria-pressed",l==="en");bp.setAttribute("aria-pressed",l==="pt");try{localStorage.setItem("lang",l)}catch(e){}};
+be.addEventListener("click",()=>setLang("en"));bp.addEventListener("click",()=>setLang("pt"));
+let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(saved||((navigator.language||"").startsWith("pt")?"pt":"en"));
+const cp=document.getElementById("cp");cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("lhfsiqueira08@gmail.com");cp.innerHTML=bi("Copied!","Copiado!")}catch(e){cp.innerHTML=bi("Select the email above","Selecione o e-mail acima")}});
+}
+</script>
+</body>
+</html>
